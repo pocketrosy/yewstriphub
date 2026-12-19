@@ -7,3 +7,5 @@ void count_segments_split_spaces();
 void track_collatz_peak();
 void decode_manchester_bits();
 void count_three_sum_zero();
+void count_lattice_points_on_segment();
+void search_nearly_sorted_array();

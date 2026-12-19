@@ -37,3 +37,17 @@ void decode_manchester_bits() {
     int result = ones * 100 + violations * 10 + static_cast<int>(bits.size());
     (void)result;
 }
+
+void count_lattice_points_on_segment() {
+    long long x1 = 2, y1 = 3, x2 = 14, y2 = 11;
+    long long dx = x2 - x1, dy = y2 - y1;
+    if (dx < 0) dx = -dx;
+    if (dy < 0) dy = -dy;
+    while (dy != 0) {
+        long long remainder = dx % dy;
+        dx = dy;
+        dy = remainder;
+    }
+    long long result = dx + 1;
+    (void)result;
+}

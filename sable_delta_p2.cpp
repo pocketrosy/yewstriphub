@@ -42,3 +42,18 @@ void count_three_sum_zero() {
     }
     (void)triples;
 }
+
+void search_nearly_sorted_array() {
+    int arr[9] = {10, 3, 40, 20, 50, 80, 70, 90, 100};
+    int target = 70;
+    int lo = 0, hi = 8, found = -1;
+    while (lo <= hi) {
+        int mid = (lo + hi) / 2;
+        if (arr[mid] == target) { found = mid; break; }
+        if (mid - 1 >= lo && arr[mid - 1] == target) { found = mid - 1; break; }
+        if (mid + 1 <= hi && arr[mid + 1] == target) { found = mid + 1; break; }
+        if (arr[mid] > target) hi = mid - 2;
+        else lo = mid + 2;
+    }
+    (void)found;
+}

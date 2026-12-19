@@ -11,6 +11,8 @@ int main() {
     track_collatz_peak();
     decode_manchester_bits();
     count_three_sum_zero();
+    count_lattice_points_on_segment();
+    search_nearly_sorted_array();
     hidden_kite();
     hidden_prism();
     return cedar_canyon();
