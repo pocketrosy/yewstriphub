@@ -9,6 +9,8 @@ int main() {
     check_if_two_strings_equivalent_arrays();
     count_segments_split_spaces();
     track_collatz_peak();
+    decode_manchester_bits();
+    count_three_sum_zero();
     hidden_kite();
     hidden_prism();
     return cedar_canyon();
