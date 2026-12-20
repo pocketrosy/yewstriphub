@@ -39,20 +39,21 @@ void count_lattice_points_on_segment() {
     (void)result;
 }
 
-void judge_circle_moves() {
-    std::string moves = "UDLRUD";
-    int x = 0, y = 0;
-    for (char c : moves) {
-        switch (c) {
-            case 'U': ++y; break;
-            case 'D': --y; break;
-            case 'L': --x; break;
-            case 'R': ++x; break;
-            default: break;
+void gnome_sort_walk() {
+    int row[7] = {6, 2, 8, 4, 9, 1, 5};
+    int pos = 1;
+    int steps = 0;
+    while (pos < 7) {
+        if (pos == 0 || row[pos - 1] <= row[pos]) {
+            ++pos;
+        } else {
+            int t = row[pos]; row[pos] = row[pos - 1]; row[pos - 1] = t;
+            --pos;
         }
+        ++steps;
     }
-    bool back_to_origin = (x == 0 && y == 0);
-    int manhattan = (x < 0 ? -x : x) + (y < 0 ? -y : y);
-    (void)back_to_origin;
-    (void)manhattan;
+    long hash = 17;
+    for (int i = 0; i < 7; ++i) hash = hash * 31 + row[i];
+    (void)steps;
+    (void)hash;
 }

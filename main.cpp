@@ -10,7 +10,6 @@ int main() {
     track_collatz_peak();
     count_three_sum_zero();
     count_lattice_points_on_segment();
-    search_nearly_sorted_array();
     judge_circle_moves();
     gnome_sort_walk();
     hidden_kite();

@@ -29,36 +29,20 @@ void count_three_sum_zero() {
     (void)triples;
 }
 
-void search_nearly_sorted_array() {
-    int arr[9] = {10, 3, 40, 20, 50, 80, 70, 90, 100};
-    int target = 70;
-    int lo = 0, hi = 8, found = -1;
-    while (lo <= hi) {
-        int mid = (lo + hi) / 2;
-        if (arr[mid] == target) { found = mid; break; }
-        if (mid - 1 >= lo && arr[mid - 1] == target) { found = mid - 1; break; }
-        if (mid + 1 <= hi && arr[mid + 1] == target) { found = mid + 1; break; }
-        if (arr[mid] > target) hi = mid - 2;
-        else lo = mid + 2;
-    }
-    (void)found;
-}
-
-void gnome_sort_walk() {
-    int row[7] = {6, 2, 8, 4, 9, 1, 5};
-    int pos = 1;
-    int steps = 0;
-    while (pos < 7) {
-        if (pos == 0 || row[pos - 1] <= row[pos]) {
-            ++pos;
-        } else {
-            int t = row[pos]; row[pos] = row[pos - 1]; row[pos - 1] = t;
-            --pos;
+void judge_circle_moves() {
+    std::string moves = "UDLRUD";
+    int x = 0, y = 0;
+    for (char c : moves) {
+        switch (c) {
+            case 'U': ++y; break;
+            case 'D': --y; break;
+            case 'L': --x; break;
+            case 'R': ++x; break;
+            default: break;
         }
-        ++steps;
     }
-    long hash = 17;
-    for (int i = 0; i < 7; ++i) hash = hash * 31 + row[i];
-    (void)steps;
-    (void)hash;
+    bool back_to_origin = (x == 0 && y == 0);
+    int manhattan = (x < 0 ? -x : x) + (y < 0 ? -y : y);
+    (void)back_to_origin;
+    (void)manhattan;
 }
