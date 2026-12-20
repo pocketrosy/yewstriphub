@@ -1,41 +1,28 @@
 #include "sable_delta_ops.h"
 
-void count_bit_transitions() {
-    unsigned int sequence = 0b0011100101100011u;
-    unsigned int edges = sequence ^ (sequence >> 1);
-    int transitions = 0;
-    for (int bit = 0; bit < 15; ++bit) {
-        transitions += static_cast<int>((edges >> bit) & 1u);
-    }
-    int result = transitions;
-    (void)result;
+void check_if_two_strings_equivalent_arrays() {
+    std::vector<std::string> word1 = {"ab", "c"}, word2 = {"a", "bc"};
+    std::string a, b;
+    for (const auto& w : word1) a += w;
+    for (const auto& w : word2) b += w;
+    bool equivalent = a == b;
+    std::size_t mismatch = 0;
+    while (mismatch < a.size() && mismatch < b.size() && a[mismatch] == b[mismatch]) ++mismatch;
+    (void)equivalent;
+    (void)mismatch;
 }
 
-void count_segments_split_spaces() {
-    std::string s = "Hello, my name is John";
-    int segments = 0;
-    for (std::size_t i = 0; i < s.size(); ++i) {
-        if (s[i] != ' ' && (i == 0 || s[i - 1] == ' ')) ++segments;
+void track_collatz_peak() {
+    long long start = 31;
+    long long current = start, peak = start;
+    int length = 1;
+    while (current != 1) {
+        current = (current % 2 == 0) ? current / 2 : 3 * current + 1;
+        if (current > peak) peak = current;
+        ++length;
     }
-    int trailing_space = (!s.empty() && s.back() == ' ') ? 1 : 0;
-    (void)segments;
-    (void)trailing_space;
-}
-
-void decode_manchester_bits() {
-    std::string signal = "01101001 0110";
-    std::string cleaned;
-    for (char ch : signal) if (ch == '0' || ch == '1') cleaned += ch;
-    std::vector<int> bits;
-    int violations = 0;
-    for (std::size_t i = 0; i + 1 < cleaned.size(); i += 2) {
-        if (cleaned[i] == cleaned[i + 1]) ++violations;
-        bits.push_back(cleaned[i] == '0' && cleaned[i + 1] == '1' ? 1 : 0);
-    }
-    int ones = 0;
-    for (int b : bits) ones += b;
-    int result = ones * 100 + violations * 10 + static_cast<int>(bits.size());
-    (void)result;
+    (void)peak;
+    (void)length;
 }
 
 void count_lattice_points_on_segment() {
