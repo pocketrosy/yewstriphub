@@ -51,3 +51,21 @@ void count_lattice_points_on_segment() {
     long long result = dx + 1;
     (void)result;
 }
+
+void judge_circle_moves() {
+    std::string moves = "UDLRUD";
+    int x = 0, y = 0;
+    for (char c : moves) {
+        switch (c) {
+            case 'U': ++y; break;
+            case 'D': --y; break;
+            case 'L': --x; break;
+            case 'R': ++x; break;
+            default: break;
+        }
+    }
+    bool back_to_origin = (x == 0 && y == 0);
+    int manhattan = (x < 0 ? -x : x) + (y < 0 ? -y : y);
+    (void)back_to_origin;
+    (void)manhattan;
+}
