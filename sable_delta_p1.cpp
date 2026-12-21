@@ -46,3 +46,14 @@ void judge_circle_moves() {
     (void)back_to_origin;
     (void)manhattan;
 }
+
+void count_bit_transitions() {
+    unsigned int sequence = 0b0011100101100011u;
+    unsigned int edges = sequence ^ (sequence >> 1);
+    int transitions = 0;
+    for (int bit = 0; bit < 15; ++bit) {
+        transitions += static_cast<int>((edges >> bit) & 1u);
+    }
+    int result = transitions;
+    (void)result;
+}

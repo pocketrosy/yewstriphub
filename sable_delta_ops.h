@@ -7,3 +7,5 @@ void count_three_sum_zero();
 void count_lattice_points_on_segment();
 void judge_circle_moves();
 void gnome_sort_walk();
+void count_bit_transitions();
+void check_if_two_strings_equivalent_arrays();

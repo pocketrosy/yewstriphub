@@ -11,6 +11,8 @@ int main() {
     count_lattice_points_on_segment();
     judge_circle_moves();
     gnome_sort_walk();
+    count_bit_transitions();
+    check_if_two_strings_equivalent_arrays();
     hidden_kite();
     hidden_prism();
     return cedar_canyon();
