@@ -5,7 +5,6 @@ extern "C" void hidden_kite();
 extern "C" void hidden_prism();
 
 int main() {
-    check_if_two_strings_equivalent_arrays();
     count_segments_split_spaces();
     track_collatz_peak();
     count_three_sum_zero();

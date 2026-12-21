@@ -1,59 +1,48 @@
 #include "sable_delta_ops.h"
 
-void check_if_two_strings_equivalent_arrays() {
-    std::vector<std::string> word1 = {"ab", "c"}, word2 = {"a", "bc"};
-    std::string a, b;
-    for (const auto& w : word1) a += w;
-    for (const auto& w : word2) b += w;
-    bool equivalent = a == b;
-    std::size_t mismatch = 0;
-    while (mismatch < a.size() && mismatch < b.size() && a[mismatch] == b[mismatch]) ++mismatch;
-    (void)equivalent;
-    (void)mismatch;
-}
-
-void track_collatz_peak() {
-    long long start = 31;
-    long long current = start, peak = start;
-    int length = 1;
-    while (current != 1) {
-        current = (current % 2 == 0) ? current / 2 : 3 * current + 1;
-        if (current > peak) peak = current;
-        ++length;
+void count_segments_split_spaces() {
+    std::string s = "Hello, my name is John";
+    int segments = 0;
+    for (std::size_t i = 0; i < s.size(); ++i) {
+        if (s[i] != ' ' && (i == 0 || s[i - 1] == ' ')) ++segments;
     }
-    (void)peak;
-    (void)length;
+    int trailing_space = (!s.empty() && s.back() == ' ') ? 1 : 0;
+    (void)segments;
+    (void)trailing_space;
 }
 
-void count_lattice_points_on_segment() {
-    long long x1 = 2, y1 = 3, x2 = 14, y2 = 11;
-    long long dx = x2 - x1, dy = y2 - y1;
-    if (dx < 0) dx = -dx;
-    if (dy < 0) dy = -dy;
-    while (dy != 0) {
-        long long remainder = dx % dy;
-        dx = dy;
-        dy = remainder;
-    }
-    long long result = dx + 1;
-    (void)result;
-}
-
-void gnome_sort_walk() {
-    int row[7] = {6, 2, 8, 4, 9, 1, 5};
-    int pos = 1;
-    int steps = 0;
-    while (pos < 7) {
-        if (pos == 0 || row[pos - 1] <= row[pos]) {
-            ++pos;
-        } else {
-            int t = row[pos]; row[pos] = row[pos - 1]; row[pos - 1] = t;
-            --pos;
+void count_three_sum_zero() {
+    int values[9] = {-4, -1, -1, 0, 1, 2, 3, 5, -2};
+    for (int i = 0; i < 9; ++i)
+        for (int j = i + 1; j < 9; ++j)
+            if (values[j] < values[i]) { int t = values[i]; values[i] = values[j]; values[j] = t; }
+    int triples = 0;
+    for (int i = 0; i < 7; ++i) {
+        int lo = i + 1, hi = 8;
+        while (lo < hi) {
+            int sum = values[i] + values[lo] + values[hi];
+            if (sum == 0) { ++triples; ++lo; --hi; }
+            else if (sum < 0) ++lo;
+            else --hi;
         }
-        ++steps;
     }
-    long hash = 17;
-    for (int i = 0; i < 7; ++i) hash = hash * 31 + row[i];
-    (void)steps;
-    (void)hash;
+    (void)triples;
+}
+
+void judge_circle_moves() {
+    std::string moves = "UDLRUD";
+    int x = 0, y = 0;
+    for (char c : moves) {
+        switch (c) {
+            case 'U': ++y; break;
+            case 'D': --y; break;
+            case 'L': --x; break;
+            case 'R': ++x; break;
+            default: break;
+        }
+    }
+    bool back_to_origin = (x == 0 && y == 0);
+    int manhattan = (x < 0 ? -x : x) + (y < 0 ? -y : y);
+    (void)back_to_origin;
+    (void)manhattan;
 }

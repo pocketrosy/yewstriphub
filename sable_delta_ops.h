@@ -1,7 +1,6 @@
 #include <string>
 #include <vector>
 
-void check_if_two_strings_equivalent_arrays();
 void count_segments_split_spaces();
 void track_collatz_peak();
 void count_three_sum_zero();
