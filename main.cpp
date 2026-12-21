@@ -15,6 +15,8 @@ int main() {
     check_if_two_strings_equivalent_arrays();
     decode_manchester_bits();
     search_nearly_sorted_array();
+    reverse_bits_in_halfword();
+    sum_all_divisors();
     hidden_kite();
     hidden_prism();
     return cedar_canyon();

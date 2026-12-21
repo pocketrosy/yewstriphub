@@ -11,3 +11,5 @@ void count_bit_transitions();
 void check_if_two_strings_equivalent_arrays();
 void decode_manchester_bits();
 void search_nearly_sorted_array();
+void reverse_bits_in_halfword();
+void sum_all_divisors();

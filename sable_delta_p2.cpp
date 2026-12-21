@@ -72,3 +72,14 @@ void search_nearly_sorted_array() {
     }
     (void)found;
 }
+
+void sum_all_divisors() {
+    int n = 360;
+    long long sigma = 0;
+    for (int d = 1; 1LL * d * d <= n; ++d) {
+        if (n % d != 0) continue;
+        sigma += d;
+        if (d != n / d) sigma += n / d;
+    }
+    (void)sigma;
+}
