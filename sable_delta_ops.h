@@ -9,3 +9,5 @@ void judge_circle_moves();
 void gnome_sort_walk();
 void count_bit_transitions();
 void check_if_two_strings_equivalent_arrays();
+void decode_manchester_bits();
+void search_nearly_sorted_array();

@@ -13,6 +13,8 @@ int main() {
     gnome_sort_walk();
     count_bit_transitions();
     check_if_two_strings_equivalent_arrays();
+    decode_manchester_bits();
+    search_nearly_sorted_array();
     hidden_kite();
     hidden_prism();
     return cedar_canyon();

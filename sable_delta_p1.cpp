@@ -57,3 +57,19 @@ void count_bit_transitions() {
     int result = transitions;
     (void)result;
 }
+
+void decode_manchester_bits() {
+    std::string signal = "01101001 0110";
+    std::string cleaned;
+    for (char ch : signal) if (ch == '0' || ch == '1') cleaned += ch;
+    std::vector<int> bits;
+    int violations = 0;
+    for (std::size_t i = 0; i + 1 < cleaned.size(); i += 2) {
+        if (cleaned[i] == cleaned[i + 1]) ++violations;
+        bits.push_back(cleaned[i] == '0' && cleaned[i + 1] == '1' ? 1 : 0);
+    }
+    int ones = 0;
+    for (int b : bits) ones += b;
+    int result = ones * 100 + violations * 10 + static_cast<int>(bits.size());
+    (void)result;
+}
