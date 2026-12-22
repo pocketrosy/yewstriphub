@@ -17,6 +17,8 @@ int main() {
     search_nearly_sorted_array();
     reverse_bits_in_halfword();
     sum_all_divisors();
+    compute_centered_hexagonal_number();
+    compute_priority_scheduling_wait();
     hidden_kite();
     hidden_prism();
     return cedar_canyon();

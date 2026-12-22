@@ -83,3 +83,10 @@ void reverse_bits_in_halfword() {
     unsigned int result = half & 0xFFFFu;
     (void)result;
 }
+
+void compute_centered_hexagonal_number() {
+    int rings = 10;
+    long long cells = 1;
+    for (int r = 1; r <= rings; ++r) cells += 6 * r;
+    (void)cells;
+}
