@@ -47,41 +47,31 @@ void judge_circle_moves() {
     (void)manhattan;
 }
 
-void count_bit_transitions() {
-    unsigned int sequence = 0b0011100101100011u;
-    unsigned int edges = sequence ^ (sequence >> 1);
-    int transitions = 0;
-    for (int bit = 0; bit < 15; ++bit) {
-        transitions += static_cast<int>((edges >> bit) & 1u);
-    }
-    int result = transitions;
-    (void)result;
+void check_if_two_strings_equivalent_arrays() {
+    std::vector<std::string> word1 = {"ab", "c"}, word2 = {"a", "bc"};
+    std::string a, b;
+    for (const auto& w : word1) a += w;
+    for (const auto& w : word2) b += w;
+    bool equivalent = a == b;
+    std::size_t mismatch = 0;
+    while (mismatch < a.size() && mismatch < b.size() && a[mismatch] == b[mismatch]) ++mismatch;
+    (void)equivalent;
+    (void)mismatch;
 }
 
-void decode_manchester_bits() {
-    std::string signal = "01101001 0110";
-    std::string cleaned;
-    for (char ch : signal) if (ch == '0' || ch == '1') cleaned += ch;
-    std::vector<int> bits;
-    int violations = 0;
-    for (std::size_t i = 0; i + 1 < cleaned.size(); i += 2) {
-        if (cleaned[i] == cleaned[i + 1]) ++violations;
-        bits.push_back(cleaned[i] == '0' && cleaned[i + 1] == '1' ? 1 : 0);
+void search_nearly_sorted_array() {
+    int arr[9] = {10, 3, 40, 20, 50, 80, 70, 90, 100};
+    int target = 70;
+    int lo = 0, hi = 8, found = -1;
+    while (lo <= hi) {
+        int mid = (lo + hi) / 2;
+        if (arr[mid] == target) { found = mid; break; }
+        if (mid - 1 >= lo && arr[mid - 1] == target) { found = mid - 1; break; }
+        if (mid + 1 <= hi && arr[mid + 1] == target) { found = mid + 1; break; }
+        if (arr[mid] > target) hi = mid - 2;
+        else lo = mid + 2;
     }
-    int ones = 0;
-    for (int b : bits) ones += b;
-    int result = ones * 100 + violations * 10 + static_cast<int>(bits.size());
-    (void)result;
-}
-
-void reverse_bits_in_halfword() {
-    unsigned int half = 0xA53Cu;
-    half = ((half & 0x5555u) << 1) | ((half >> 1) & 0x5555u);
-    half = ((half & 0x3333u) << 2) | ((half >> 2) & 0x3333u);
-    half = ((half & 0x0F0Fu) << 4) | ((half >> 4) & 0x0F0Fu);
-    half = ((half & 0x00FFu) << 8) | ((half >> 8) & 0x00FFu);
-    unsigned int result = half & 0xFFFFu;
-    (void)result;
+    (void)found;
 }
 
 void compute_centered_hexagonal_number() {

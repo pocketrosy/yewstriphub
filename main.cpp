@@ -11,11 +11,9 @@ int main() {
     count_lattice_points_on_segment();
     judge_circle_moves();
     gnome_sort_walk();
-    count_bit_transitions();
     check_if_two_strings_equivalent_arrays();
     decode_manchester_bits();
     search_nearly_sorted_array();
-    reverse_bits_in_halfword();
     sum_all_divisors();
     compute_centered_hexagonal_number();
     compute_priority_scheduling_wait();
