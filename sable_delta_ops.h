@@ -13,5 +13,3 @@ void search_nearly_sorted_array();
 void sum_all_divisors();
 void compute_centered_hexagonal_number();
 void compute_priority_scheduling_wait();
-void count_bit_transitions();
-void reverse_bits_in_halfword();
