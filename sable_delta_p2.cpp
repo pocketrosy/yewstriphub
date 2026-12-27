@@ -91,13 +91,3 @@ void compute_priority_scheduling_wait() {
     int result = wait_total;
     (void)result;
 }
-
-void reverse_bits_in_halfword() {
-    unsigned int half = 0xA53Cu;
-    half = ((half & 0x5555u) << 1) | ((half >> 1) & 0x5555u);
-    half = ((half & 0x3333u) << 2) | ((half >> 2) & 0x3333u);
-    half = ((half & 0x0F0Fu) << 4) | ((half >> 4) & 0x0F0Fu);
-    half = ((half & 0x00FFu) << 8) | ((half >> 8) & 0x00FFu);
-    unsigned int result = half & 0xFFFFu;
-    (void)result;
-}
