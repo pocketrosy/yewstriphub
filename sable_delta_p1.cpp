@@ -80,14 +80,3 @@ void compute_centered_hexagonal_number() {
     for (int r = 1; r <= rings; ++r) cells += 6 * r;
     (void)cells;
 }
-
-void count_bit_transitions() {
-    unsigned int sequence = 0b0011100101100011u;
-    unsigned int edges = sequence ^ (sequence >> 1);
-    int transitions = 0;
-    for (int bit = 0; bit < 15; ++bit) {
-        transitions += static_cast<int>((edges >> bit) & 1u);
-    }
-    int result = transitions;
-    (void)result;
-}
